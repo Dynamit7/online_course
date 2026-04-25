@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+
+model User {
+  id         Int          @id @default(autoincrement())
+  name       String 
+  email      String       @unique
+  password   String
+  createdAt  DateTime     @default(now())
+  role       Role         @default(USER)
+  isDeleted   Boolean  @default(false)
+  refreshTokens RefreshToken[]
+}
+
+
+model RefreshToken {
+  id          Int @id   @default(autoincrement())
+  token       String    @unique
+  userId      Int       @unique
+  user        User      @relation(fields: [userId], references: [id])
+  isDeleted   Boolean  @default(false)
+  createdAt   DateTime  @default(now())
+}
+
+
+model Course{
+  id            Int         @id @default(autoincrement())
+  title         String       
+  description   String
+  level         String
+  duration      String
+  price         Int
+  imageUrl      String?
+  program       String?
+  schedule      String?
+  isActive      Boolean     @default(true)
+  teacherId     Int?
+  teacher       Teacher?    @relation(fields: [teacherId], references: [id])
+  enrollments Enrollment[]
+  isDeleted   Boolean  @default(false)
+  createdAt     DateTime    @default(now())
+
+}
+
+
+model Enrollment {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  courseId  Int
+  course    Course   @relation(fields: [courseId], references: [id])
+  status    String   @default("new")
+  isDeleted   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+
+
+model Teacher {
+  id          Int      @id @default(autoincrement())
+  name        String
+  subject     String   // "Английский язык"
+  experience  Int      // лет опыта
+  description String
+  imageUrl    String?
+  isDeleted   Boolean  @default(false)
+  courses     Course[]
+  createdAt   DateTime @default(now())
+}
+
+// Отзывы
+model Review {
+  id        Int      @id @default(autoincrement())
+  author    String   // имя клиента
+  text      String   // текст отзыва
+  rating    Int      // оценка 1-5
+  isActive  Boolean  @default(true)
+  isDeleted   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// Контакты
+model Contact {
+  id        Int      @id @default(autoincrement())
+  address   String
+  phone     String
+  email     String
+  telegram  String?
+  instagram String?
+  workHours String   // "Пн-Пт 9:00-18:00"
+}
+
+// Главная страница (Hero секция)
+model Hero {
+  id          Int    @id @default(autoincrement())
+  title       String // "Учи языки с нами"
+  subtitle    String // подзаголовок
+  imageUrl    String?
+}
+
+
+
+
+
+

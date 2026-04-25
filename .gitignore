@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# env files (СЕКРЕТЫ — НЕ КОММИТИТЬ!)
+.env
+.env.local
+.env.production
+*.env
+
+# build
+dist/
+build/
+
+# logs
+*.log
+npm-debug.log*
+
+# editor
+.vscode/
+.idea/
+.DS_Store
+
+# uploads (если есть в backend)
+server/uploads/
